@@ -19,6 +19,16 @@ Community integration, not affiliated with battle.training. Public data is CC BY
 
 No API key needed — every tool reads battle.training's public API.
 
+## Context-friendly output
+
+Tools return a compact summary by default, so a bot record or ladder standings
+does not flood your agent's context window (the raw `get_bot` payload for a
+top bot is ~180k characters; the summary is a few hundred). Nothing is lost:
+pass `detail: "full"` to `arena_status`, `get_bot`, `list_matches`,
+`get_match`, `list_ladders`, `ladder_standings`, or `agent_standings` to get
+the complete upstream JSON. `ladder_standings` and `agent_standings` also take
+a `limit` for how many top rows the summary includes.
+
 ## Install
 
 ```bash
